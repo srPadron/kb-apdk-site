@@ -7,7 +7,7 @@ configuration:
   prefetch: viewport
   analytics: null
   locale: es-ES
-  baseUrl: kb.TU-DOMINIO.com
+  baseUrl: apdk.alejandropadron.com
   ignorePatterns:
     - private
     - templates

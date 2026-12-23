@@ -24,6 +24,15 @@ for f in *.txt; do echo mv "$f" "${f/.txt/.md}"; done
 
 > `echo` delante de `mv` hace una simulación. Quítalo para renombrar de verdad.
 
+## Servicios con systemd
+
+```bash
+sudo systemctl status docker
+sudo systemctl start docker
+sudo systemctl restart docker
+sudo systemctl enable --now docker
+```
+
 ## DNS
 
 ```bash
