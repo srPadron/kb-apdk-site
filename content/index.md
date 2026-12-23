@@ -15,3 +15,6 @@ Apuntes técnicos sobre herramientas y procedimientos del día a día.
 - [Docker en Ubuntu](docker/docker-ubuntu)
 - [Docker Compose](docker/docker-compose)
 - [Markdown y Mermaid](markdown/markdown-y-mermaid)
+- [SQL: DB2](sql/db2)
+- [JIRA: formato de texto](jira/jira)
+- [Kafka](kafka/kafka)

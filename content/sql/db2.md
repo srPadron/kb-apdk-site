@@ -1,0 +1,32 @@
+# SQL: DB2
+
+Sustituye `MI_ESQUEMA`, `MI_TABLA` y `MI_COLUMNA` por tus valores.
+
+## Tablespaces de una tabla particionada
+
+Muestra los tablespaces de datos, de campos largos y de índices de una tabla:
+
+```sql
+SELECT
+    SD.TBSPACE AS DATA_SPACE
+,   SL.TBSPACE AS LONG_SPACE
+,   SI.TBSPACE AS INDEX_SPACE
+FROM SYSCAT.DATAPARTITIONS P
+JOIN      SYSCAT.TABLESPACES SD ON SD.TBSPACEID = P.TBSPACEID
+LEFT JOIN SYSCAT.TABLESPACES SL ON SL.TBSPACEID = P.LONG_TBSPACEID
+LEFT JOIN SYSCAT.TABLESPACES SI ON SI.TBSPACEID = P.INDEX_TBSPACEID
+WHERE TABSCHEMA = 'MI_ESQUEMA'
+  AND TABNAME   = 'MI_TABLA';
+```
+
+## Contar ocurrencias duplicadas
+
+Busca valores repetidos en una columna:
+
+```sql
+SELECT MI_COLUMNA, COUNT(MI_COLUMNA)
+FROM MI_ESQUEMA.MI_TABLA
+GROUP BY MI_COLUMNA
+HAVING COUNT(MI_COLUMNA) > 1
+ORDER BY MI_COLUMNA ASC;
+```
